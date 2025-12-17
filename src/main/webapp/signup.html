@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sign Up</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        width: 100vw;
+        background: #555;
+        animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    .container {
+        height: 100vh;
+        width: 100vw;
+        display: flex;
+        background: #fff;
+    }
+
+    .form-box {
+        width: 40%;
+        padding: 80px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        animation: slideLeft 0.8s ease;
+    }
+
+    @keyframes slideLeft {
+        from { opacity: 0; transform: translateX(-50px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+
+    h1 {
+        font-size: 30px;
+        margin-bottom: 10px;
+    }
+
+    p {
+        color: #666;
+        margin-bottom: 30px;
+        font-size: 14px;
+    }
+
+    .field {
+        margin-bottom: 18px;
+    }
+
+    .field label {
+        font-size: 13px;
+        margin-bottom: 6px;
+        display: block;
+    }
+
+    .field input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        outline: none;
+    }
+
+    .field input:focus {
+        border-color: #4CAF50;
+        box-shadow: 0 0 6px rgba(76,175,80,0.4);
+    }
+
+    .btn {
+        margin-top: 20px;
+        padding: 14px;
+        border: none;
+        background: #4CAF50;
+        color: white;
+        font-size: 16px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .link {
+        margin-top: 20px;
+        font-size: 13px;
+    }
+
+    .link a {
+        color: #4CAF50;
+        text-decoration: none;
+    }
+
+    .image-side {
+        width: 60%;
+        background: url("images/sample.jpg") center / cover no-repeat;
+        animation: slideRight 1s ease;
+    }
+
+    @keyframes slideRight {
+        from { opacity: 0; transform: translateX(80px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+
+    @media (max-width: 768px) {
+        .container {
+            flex-direction: column;
+        }
+        .form-box, .image-side {
+            width: 100%;
+        }
+        .image-side {
+            height: 40vh;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="form-box">
+        <h1>Create Account</h1>
+        <p>Register to get started</p>
+
+       <form action="signup" method="post">
+
+    <div class="field">
+        <label>Full Name</label>
+        <input type="text" name="name" required>
+    </div>
+
+    <div class="field">
+        <label>Email Address</label>
+        <input type="email" name="email" required>
+    </div>
+
+    <div class="field">
+        <label>Password</label>
+        <input type="password" name="password" required>
+    </div>
+
+    <button class="btn" type="submit">Sign Up</button>
+
+</form>
+        <div class="link">
+            Already have an account? <a href="index.html">Login</a>
+        </div>
+    </div>
+
+    <div class="image-side"></div>
+
+</div>
+
+</body>
+</html>

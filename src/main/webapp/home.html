@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodExpress - Food Delivery App</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- React and ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Babel Standalone for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Framer Motion -->
+    <script src="https://unpkg.com/framer-motion@11/dist/framer-motion.js"></script>
+    
+    <style>
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+                sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+        const { motion } = Motion;
+
+        // Lucide Icons as SVG components
+        const MapPin = ({ className }) => (
+            <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+        );
+
+        const User = ({ className }) => (
+            <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+        );
+
+        const ShoppingBag = ({ className }) => (
+            <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+        );
+
+        const Search = ({ className }) => (
+            <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+        );
+
+        const Pizza = ({ className }) => (
+            <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M15 11h.01"></path>
+                <path d="M11 15h.01"></path>
+                <path d="M16 16h.01"></path>
+                <path d="m2 16 20 6-6-20A20 20 0 0 0 2 16"></path>
+                <path d="M5.71 17.11a17.04 17.04 0 0 1 11.4-11.4"></path>
+            </svg>
+        );
+
+        const Utensils = ({ className }) => (
+            <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+                <path d="M7 2v20"></path>
+                <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+            </svg>
+        );
+
+        const Coffee = ({ className }) => (
+            <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+                <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+                <line x1="6" y1="2" x2="6" y2="4"></line>
+                <line x1="10" y1="2" x2="10" y2="4"></line>
+                <line x1="14" y1="2" x2="14" y2="4"></line>
+            </svg>
+        );
+
+        const IceCream = ({ className }) => (
+            <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m7 11 4.08 10.35a1 1 0 0 0 1.84 0L17 11"></path>
+                <path d="M17 7A5 5 0 0 0 7 7"></path>
+                <path d="M17 7a2 2 0 0 1 0 4H7a2 2 0 0 1 0-4"></path>
+            </svg>
+        );
+
+        const Salad = ({ className }) => (
+            <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M7 21h10"></path>
+                <path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z"></path>
+                <path d="M11.38 12a2.4 2.4 0 0 1-.4-4.77 2.4 2.4 0 0 1 3.2-2.77 2.4 2.4 0 0 1 3.47-.63 2.4 2.4 0 0 1 3.37 3.37 2.4 2.4 0 0 1-1.1 3.7 2.51 2.51 0 0 1 .03 1.1"></path>
+                <path d="m13 12 4-4"></path>
+                <path d="M10.9 7.25A3.99 3.99 0 0 0 4 10c0 .73.2 1.41.54 2"></path>
+            </svg>
+        );
+
+        const Sandwich = ({ className }) => (
+            <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 11v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3"></path>
+                <path d="M12 19H4a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-3.83"></path>
+                <path d="m3 11 7.77-6.04a2 2 0 0 1 2.46 0L21 11H3Z"></path>
+                <path d="M12.97 19.77 7 15h12.5l-3.75 4.5a2 2 0 0 1-2.78.27Z"></path>
+            </svg>
+        );
+
+        const Percent = ({ className }) => (
+            <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="19" y1="5" x2="5" y2="19"></line>
+                <circle cx="6.5" cy="6.5" r="2.5"></circle>
+                <circle cx="17.5" cy="17.5" r="2.5"></circle>
+            </svg>
+        );
+
+        const Star = ({ className }) => (
+            <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+        );
+
+        const Clock = ({ className }) => (
+            <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+        );
+
+        const DollarSign = ({ className }) => (
+            <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="12" y1="1" x2="12" y2="23"></line>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+        );
+
+        const Plus = ({ className }) => (
+            <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+        );
+
+        const Heart = ({ className }) => (
+            <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+        );
+
+        const Sparkles = ({ className }) => (
+            <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+                <path d="M5 3v4"></path>
+                <path d="M19 17v4"></path>
+                <path d="M3 5h4"></path>
+                <path d="M17 19h4"></path>
+            </svg>
+        );
+
+        const Video = ({ className }) => (
+            <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m22 8-6 4 6 4V8Z"></path>
+                <rect width="14" height="12" x="2" y="6" rx="2" ry="2"></rect>
+            </svg>
+        );
+
+        const Users = ({ className }) => (
+            <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+        );
+
+        const Eye = ({ className }) => (
+            <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+        );
+
+        const TrendingUp = ({ className }) => (
+            <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                <polyline points="16 7 22 7 22 13"></polyline>
+            </svg>
+        );
+
+        // ImageWithFallback Component
+        const ImageWithFallback = ({ src, alt, className }) => (
+            <img src={src} alt={alt} className={className} />
+        );
+
+        // Header Component
+        const Header = ({ cartItemCount = 0 }) => {
+            return (
+                <motion.header 
+                    initial={{ y: -100 }}
+                    animate={{ y: 0 }}
+                    transition={{ duration: 0.5 }}
+                    className="sticky top-0 z-50 bg-white border-b border-gray-200"
+                >
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+                        <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-8">
+                                <motion.h1 
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    transition={{ delay: 0.2 }}
+                                    className="text-orange-500 text-2xl font-bold"
+                                >
+                                    FoodExpress
+                                </motion.h1>
+                                <motion.button 
+                                    whileHover={{ scale: 1.05 }}
+                                    whileTap={{ scale: 0.95 }}
+                                    className="flex items-center gap-2 text-gray-700 hover:text-orange-500 transition-colors"
+                                >
+                                    <MapPin className="w-5 h-5" />
+                                    <span>New York, NY 10001</span>
+                                </motion.button>
+                            </div>
+                            
+                            <div className="flex items-center gap-4">
+                                <motion.button 
+                                    whileHover={{ scale: 1.1 }}
+                                    whileTap={{ scale: 0.9 }}
+                                    className="p-2 rounded-full hover:bg-gray-100 transition-colors"
+                                >
+                                    <User className="w-6 h-6 text-gray-700" />
+                                </motion.button>
+                                <motion.button 
+                                    whileHover={{ scale: 1.1 }}
+                                    whileTap={{ scale: 0.9 }}
+                                    className="relative p-2 rounded-full hover:bg-gray-100 transition-colors"
+                                >
+                                    <ShoppingBag className="w-6 h-6 text-gray-700" />
+                                    {cartItemCount > 0 && (
+                                        <motion.span 
+                                            initial={{ scale: 0 }}
+                                            animate={{ scale: 1 }}
+                                            transition={{ type: "spring", stiffness: 500, damping: 15 }}
+                                            className="absolute -top-1 -right-1 bg-orange-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs"
+                                        >
+                                            {cartItemCount}
+                                        </motion.span>
+                                    )}
+                                </motion.button>
+                            </div>
+                        </div>
+                    </div>
+                </motion.header>
+            );
+        };
+
+        // SearchBar Component
+        const SearchBar = () => {
+            return (
+                <motion.div 
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.3, duration: 0.5 }}
+                    className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6"
+                >
+                    <div className="relative">
+                        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                        <motion.input
+                            whileFocus={{ scale: 1.02 }}
+                            transition={{ duration: 0.2 }}
+                            type="text"
+                            placeholder="Search for restaurants, cuisines, or dishes..."
+                            className="w-full pl-12 pr-4 py-4 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                        />
+                    </div>
+                </motion.div>
+            );
+        };
+
+        // Categories Component
+        const Categories = () => {
+            const categories = [
+                { id: 1, name: 'Pizza', icon: Pizza, color: 'bg-orange-100 text-orange-500' },
+                { id: 2, name: 'Burgers', icon: Sandwich, color: 'bg-red-100 text-red-500' },
+                { id: 3, name: 'Sushi', icon: Utensils, color: 'bg-green-100 text-green-500' },
+                { id: 4, name: 'Desserts', icon: IceCream, color: 'bg-pink-100 text-pink-500' },
+                { id: 5, name: 'Salads', icon: Salad, color: 'bg-emerald-100 text-emerald-500' },
+                { id: 6, name: 'Coffee', icon: Coffee, color: 'bg-amber-100 text-amber-600' },
+            ];
+
+            return (
+                <motion.div 
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.4, duration: 0.5 }}
+                    className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6"
+                >
+                    <h2 className="mb-4 text-2xl font-bold">Categories</h2>
+                    <div className="grid grid-cols-3 sm:grid-cols-6 gap-4">
+                        {categories.map((category, index) => {
+                            const Icon = category.icon;
+                            return (
+                                <motion.button
+                                    key={category.id}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ delay: 0.5 + index * 0.1, duration: 0.3 }}
+                                    whileHover={{ scale: 1.05, y: -5 }}
+                                    whileTap={{ scale: 0.95 }}
+                                    className="flex flex-col items-center gap-2 p-4 rounded-xl hover:shadow-md transition-shadow"
+                                >
+                                    <motion.div 
+                                        whileHover={{ rotate: [0, -10, 10, -10, 0] }}
+                                        transition={{ duration: 0.5 }}
+                                        className={`w-16 h-16 rounded-full ${category.color} flex items-center justify-center`}
+                                    >
+                                        <Icon className="w-8 h-8" />
+                                    </motion.div>
+                                    <span className="text-gray-700">{category.name}</span>
+                                </motion.button>
+                            );
+                        })}
+                    </div>
+                </motion.div>
+            );
+        };
+
+        // PromoSection Component
+        const PromoSection = () => {
+            return (
+                <motion.div 
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.6, duration: 0.5 }}
+                    className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6"
+                >
+                    <div className="bg-gradient-to-r from-orange-500 to-red-500 rounded-2xl p-8 text-white">
+                        <div className="flex items-start justify-between">
+                            <div>
+                                <motion.div 
+                                    initial={{ x: -20, opacity: 0 }}
+                                    animate={{ x: 0, opacity: 1 }}
+                                    transition={{ delay: 0.8 }}
+                                    className="flex items-center gap-2 mb-2"
+                                >
+                                    <motion.div
+                                        animate={{ rotate: 360 }}
+                                        transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                                    >
+                                        <Percent className="w-6 h-6" />
+                                    </motion.div>
+                                    <span className="bg-white/20 px-3 py-1 rounded-full">Special Offer</span>
+                                </motion.div>
+                                <motion.h2 
+                                    initial={{ x: -20, opacity: 0 }}
+                                    animate={{ x: 0, opacity: 1 }}
+                                    transition={{ delay: 0.9 }}
+                                    className="text-white mb-2 text-2xl font-bold"
+                                >
+                                    Get 50% off on your first order!
+                                </motion.h2>
+                                <motion.p 
+                                    initial={{ x: -20, opacity: 0 }}
+                                    animate={{ x: 0, opacity: 1 }}
+                                    transition={{ delay: 1.0 }}
+                                    className="text-white/90 mb-4"
+                                >
+                                    Order now and enjoy amazing discounts on your favorite meals
+                                </motion.p>
+                                <motion.button 
+                                    initial={{ x: -20, opacity: 0 }}
+                                    animate={{ x: 0, opacity: 1 }}
+                                    transition={{ delay: 1.1 }}
+                                    whileHover={{ scale: 1.05 }}
+                                    whileTap={{ scale: 0.95 }}
+                                    className="bg-white text-orange-500 px-6 py-3 rounded-lg hover:bg-gray-100 transition-colors"
+                                >
+                                    Order Now
+                                </motion.button>
+                            </div>
+                        </div>
+                    </div>
+                </motion.div>
+            );
+        };
+
+        // MoodBasedFinder Component
+        const MoodBasedFinder = () => {
+            const moods = [
+                { emoji: '😊', label: 'Happy', color: 'bg-yellow-100 hover:bg-yellow-200', suggestion: 'Pizza' },
+                { emoji: '😢', label: 'Sad', color: 'bg-blue-100 hover:bg-blue-200', suggestion: 'Ice Cream' },
+                { emoji: '😴', label: 'Tired', color: 'bg-purple-100 hover:bg-purple-200', suggestion: 'Coffee & Energy' },
+                { emoji: '🎉', label: 'Celebrating', color: 'bg-pink-100 hover:bg-pink-200', suggestion: 'Cake & Desserts' },
+                { emoji: '💪', label: 'Energetic', color: 'bg-green-100 hover:bg-green-200', suggestion: 'Healthy Bowls' },
+                { emoji: '🤔', label: 'Curious', color: 'bg-orange-100 hover:bg-orange-200', suggestion: 'Mystery Box' },
+            ];
+
+            const [selectedMood, setSelectedMood] = useState(null);
+            const [showSuggestion, setShowSuggestion] = useState(false);
+
+            const handleMoodClick = (mood) => {
+                setSelectedMood(mood.label);
+                setShowSuggestion(true);
+                setTimeout(() => setShowSuggestion(false), 3000);
+            };
+
+            return (
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5 }}
+                    className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8"
+                >
+                    <div className="bg-gradient-to-br from-purple-500 via-pink-500 to-orange-500 rounded-3xl p-8 text-white relative overflow-hidden">
+                        <motion.div
+                            animate={{ 
+                                scale: [1, 1.2, 1],
+                                rotate: [0, 90, 0],
+                            }}
+                            transition={{ duration: 20, repeat: Infinity }}
+                            className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl"
+                        />
+                        
+                        <div className="relative z-10">
+                            <div className="flex items-center gap-3 mb-4">
+                                <motion.div
+                                    animate={{ rotate: 360 }}
+                                    transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+                                >
+                                    <Sparkles className="w-8 h-8" />
+                                </motion.div>
+                                <h2 className="text-white text-2xl font-bold">How are you feeling today?</h2>
+                            </div>
+                            
+                            <p className="text-white/90 mb-6">
+                                Let AI suggest the perfect meal based on your mood
+                            </p>
+                            
+                            <div className="grid grid-cols-3 sm:grid-cols-6 gap-4">
+                                {moods.map((mood, index) => (
+                                    <motion.button
+                                        key={mood.label}
+                                        initial={{ opacity: 0, scale: 0 }}
+                                        animate={{ opacity: 1, scale: 1 }}
+                                        transition={{ delay: index * 0.1, type: "spring" }}
+                                        whileHover={{ scale: 1.1, rotate: [0, -10, 10, 0] }}
+                                        whileTap={{ scale: 0.9 }}
+                                        onClick={() => handleMoodClick(mood)}
+                                        className={`${mood.color} rounded-2xl p-6 flex flex-col items-center gap-2 transition-all`}
+                                    >
+                                        <span className="text-4xl">{mood.emoji}</span>
+                                        <span className="text-sm text-gray-700">{mood.label}</span>
+                                    </motion.button>
+                                ))}
+                            </div>
+                            
+                            {showSuggestion && selectedMood && (
+                                <motion.div
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: -20 }}
+                                    className="mt-6 bg-white/20 backdrop-blur-sm rounded-xl p-4 text-center"
+                                >
+                                    <p className="text-white">
+                                        Perfect! We recommend: <strong>{moods.find(m => m.label === selectedMood)?.suggestion}</strong>
+                                    </p>
+                                </motion.div>
+                            )}
+                        </div>
+                    </div>
+                </motion.div>
+            );
+        };
+
+        // LiveKitchenStreams Component
+        const LiveKitchenStreams = () => {
+            const liveStreams = [
+                {
+                    id: 1,
+                    restaurantName: 'Italian Corner',
+                    chefName: 'Chef Marco',
+                    currentDish: 'Making Fresh Pasta',
+                    viewers: 234,
+                    thumbnail: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwYXN0YSUyMGRpc2h8ZW58MXx8fHwxNzY1Nzk2NDE4fDA&ixlib=rb-4.1.0&q=80&w=1080',
+                },
+                {
+                    id: 2,
+                    restaurantName: 'Tokyo Sushi',
+                    chefName: 'Chef Takeshi',
+                    currentDish: 'Rolling Sushi',
+                    viewers: 189,
+                    thumbnail: 'https://images.unsplash.com/photo-1663334038419-71e6f82e333f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzdXNoaSUyMHBsYXR0ZXJ8ZW58MXx8fHwxNzY1ODc3Mzg4fDA&ixlib=rb-4.1.0&q=80&w=1080',
+                },
+                {
+                    id: 3,
+                    restaurantName: 'Burger House',
+                    chefName: 'Chef John',
+                    currentDish: 'Grilling Burgers',
+                    viewers: 312,
+                    thumbnail: 'https://images.unsplash.com/photo-1688246780164-00c01647e78c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxidXJnZXIlMjBmb29kfGVufDF8fHx8MTc2NTg2NDg3OXww&ixlib=rb-4.1.0&q=80&w=1080',
+                },
+                {
+                    id: 4,
+                    restaurantName: 'Sweet Delights',
+                    chefName: 'Chef Emma',
+                    currentDish: 'Decorating Cakes',
+                    viewers: 421,
+                    thumbnail: 'https://images.unsplash.com/photo-1679942262057-d5732f732841?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkZXNzZXJ0JTIwY2FrZXxlbnwxfHx8fDE3NjU5MDg0ODh8MA&ixlib=rb-4.1.0&q=80&w=1080',
+                },
+            ];
+
+            return (
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5 }}
+                    className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8"
+                >
+                    <div className="flex items-center justify-between mb-6">
+                        <div className="flex items-center gap-3">
+                            <div className="relative">
+                                <Video className="w-8 h-8 text-red-500" />
+                                <motion.div
+                                    animate={{ scale: [1, 1.2, 1] }}
+                                    transition={{ duration: 1.5, repeat: Infinity }}
+                                    className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full"
+                                />
+                            </div>
+                            <div>
+                                <h2 className="text-2xl font-bold">Live from Kitchens</h2>
+                                <p className="text-gray-600">Watch your food being prepared in real-time</p>
+                            </div>
+                        </div>
+                        <motion.button
+                            whileHover={{ x: 5 }}
+                            className="text-orange-500 hover:text-orange-600"
+                        >
+                            View All
+                        </motion.button>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {liveStreams.map((stream, index) => (
+                            <motion.div
+                                key={stream.id}
+                                initial={{ opacity: 0, scale: 0.9 }}
+                                whileInView={{ opacity: 1, scale: 1 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: index * 0.1 }}
+                                whileHover={{ y: -5 }}
+                                className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow cursor-pointer relative"
+                            >
+                                <div className="relative h-48 overflow-hidden">
+                                    <ImageWithFallback
+                                        src={stream.thumbnail}
+                                        alt={stream.restaurantName}
+                                        className="w-full h-full object-cover"
+                                    />
+                                    
+                                    <motion.div
+                                        animate={{ opacity: [1, 0.6, 1] }}
+                                        transition={{ duration: 2, repeat: Infinity }}
+                                        className="absolute top-3 left-3 bg-red-500 text-white px-3 py-1 rounded-full flex items-center gap-2"
+                                    >
+                                        <span className="w-2 h-2 bg-white rounded-full" />
+                                        <span className="text-sm">LIVE</span>
+                                    </motion.div>
+
+                                    <div className="absolute top-3 right-3 bg-black/60 backdrop-blur-sm text-white px-3 py-1 rounded-full flex items-center gap-1">
+                                        <Eye className="w-4 h-4" />
+                                        <span className="text-sm">{stream.viewers}</span>
+                                    </div>
+
+                                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                                        <p className="text-white text-sm">{stream.currentDish}</p>
+                                    </div>
+                                </div>
+
+                                <div className="p-4">
+                                    <h3 className="text-gray-900 mb-1 font-semibold">{stream.restaurantName}</h3>
+                                    <div className="flex items-center gap-2 text-gray-600">
+                                        <Users className="w-4 h-4" />
+                                        <span className="text-sm">{stream.chefName}</span>
+                                    </div>
+                                </div>
+                            </motion.div>
+                        ))}
+                    </div>
+                </motion.div>
+            );
+        };
+
+        // CommunityFeed Component
+        const CommunityFeed = () => {
+            const feedItems = [
+                {
+                    id: 1,
+                    user: 'Sarah M.',
+                    location: '0.5 mi away',
+                    timeAgo: '2 min ago',
+                    dish: 'Spicy Tuna Roll',
+                    restaurant: 'Tokyo Sushi',
+                    image: 'https://images.unsplash.com/photo-1663334038419-71e6f82e333f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzdXNoaSUyMHBsYXR0ZXJ8ZW58MXx8fHwxNzY1ODc3Mzg4fDA&ixlib=rb-4.1.0&q=80&w=1080',
+                    likes: 23,
+                    trending: true,
+                },
+                {
+                    id: 2,
+                    user: 'Mike R.',
+                    location: '1.2 mi away',
+                    timeAgo: '5 min ago',
+                    dish: 'Double Bacon Burger',
+                    restaurant: 'Burger House',
+                    image: 'https://images.unsplash.com/photo-1688246780164-00c01647e78c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxidXJnZXIlMjBmb29kfGVufDF8fHx8MTc2NTg2NDg3OXww&ixlib=rb-4.1.0&q=80&w=1080',
+                    likes: 45,
+                    trending: true,
+                },
+                {
+                    id: 3,
+                    user: 'Emma L.',
+                    location: '0.8 mi away',
+                    timeAgo: '8 min ago',
+                    dish: 'Truffle Pasta',
+                    restaurant: 'Italian Corner',
+                    image: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwYXN0YSUyMGRpc2h8ZW58MXx8fHwxNzY1Nzk2NDE4fDA&ixlib=rb-4.1.0&q=80&w=1080',
+                    likes: 67,
+                    trending: true,
+                },
+                {
+                    id: 4,
+                    user: 'Alex K.',
+                    location: '1.5 mi away',
+                    timeAgo: '12 min ago',
+                    dish: 'Rainbow Salad Bowl',
+                    restaurant: 'Green Garden',
+                    image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzYWxhZCUyMGJvd2x8ZW58MXx8fHwxNzY1ODE5MjI5fDA&ixlib=rb-4.1.0&q=80&w=1080',
+                    likes: 34,
+                    trending: false,
+                },
+            ];
+
+            const [likedItems, setLikedItems] = useState(new Set());
+
+            const handleLike = (id) => {
+                setLikedItems(prev => {
+                    const newSet = new Set(prev);
+                    if (newSet.has(id)) {
+                        newSet.delete(id);
+                    } else {
+                        newSet.add(id);
+                    }
+                    return newSet;
+                });
+            };
+
+            return (
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5 }}
+                    className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8"
+                >
+                    <div className="flex items-center justify-between mb-6">
+                        <div className="flex items-center gap-3">
+                            <TrendingUp className="w-8 h-8 text-orange-500" />
+                            <div>
+                                <h2 className="text-2xl font-bold">Trending in Your Area</h2>
+                                <p className="text-gray-600">See what your neighbors are ordering right now</p>
+                            </div>
+                        </div>
+                        <motion.button
+                            whileHover={{ x: 5 }}
+                            className="text-orange-500 hover:text-orange-600"
+                        >
+                            View All
+                        </motion.button>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {feedItems.map((item, index) => (
+                            <motion.div
+                                key={item.id}
+                                initial={{ opacity: 0, x: -20 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: index * 0.1 }}
+                                whileHover={{ y: -5 }}
+                                className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all cursor-pointer"
+                            >
+                                <div className="relative h-48 overflow-hidden">
+                                    <ImageWithFallback
+                                        src={item.image}
+                                        alt={item.dish}
+                                        className="w-full h-full object-cover"
+                                    />
+                                    
+                                    {item.trending && (
+                                        <motion.div
+                                            initial={{ scale: 0 }}
+                                            animate={{ scale: 1 }}
+                                            transition={{ delay: 0.3, type: "spring" }}
+                                            className="absolute top-3 left-3 bg-orange-500 text-white px-3 py-1 rounded-full flex items-center gap-1"
+                                        >
+                                            <TrendingUp className="w-3 h-3" />
+                                            <span className="text-xs">Trending</span>
+                                        </motion.div>
+                                    )}
+
+                                    <motion.button
+                                        whileHover={{ scale: 1.2 }}
+                                        whileTap={{ scale: 0.9 }}
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            handleLike(item.id);
+                                        }}
+                                        className="absolute top-3 right-3 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg"
+                                    >
+                                        <Heart
+                                            className={`w-5 h-5 ${
+                                                likedItems.has(item.id)
+                                                    ? 'fill-red-500 text-red-500'
+                                                    : 'text-gray-600'
+                                            } transition-all`}
+                                        />
+                                    </motion.button>
+                                </div>
+
+                                <div className="p-4">
+                                    <h3 className="text-gray-900 mb-1 font-semibold">{item.dish}</h3>
+                                    <p className="text-gray-500 text-sm mb-3">{item.restaurant}</p>
+
+                                    <div className="flex items-center justify-between text-xs text-gray-600 mb-3">
+                                        <div className="flex items-center gap-1">
+                                            <MapPin className="w-3 h-3" />
+                                            <span>{item.location}</span>
+                                        </div>
+                                        <div className="flex items-center gap-1">
+                                            <Clock className="w-3 h-3" />
+                                            <span>{item.timeAgo}</span>
+                                        </div>
+                                    </div>
+
+                                    <div className="flex items-center justify-between pt-3 border-t border-gray-100">
+                                        <span className="text-sm text-gray-600">Ordered by {item.user}</span>
+                                        <div className="flex items-center gap-1 text-sm text-gray-600">
+                                            <Heart className="w-4 h-4" />
+                                            <span>{item.likes + (likedItems.has(item.id) ? 1 : 0)}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </motion.div>
+                        ))}
+                    </div>
+                </motion.div>
+            );
+        };
+
+        // PopularDishes Component
+        const PopularDishes = ({ onDishClick }) => {
+            const dishes = [
+                {
+                    id: 1,
+                    name: 'Classic Burger',
+                    restaurant: 'Burger House',
+                    price: 12.99,
+                    image: 'https://images.unsplash.com/photo-1688246780164-00c01647e78c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxidXJnZXIlMjBmb29kfGVufDF8fHx8MTc2NTg2NDg3OXww&ixlib=rb-4.1.0&q=80&w=1080',
+                    rating: 4.8,
+                },
+                {
+                    id: 2,
+                    name: 'Margherita Pizza',
+                    restaurant: 'Italian Corner',
+                    price: 15.99,
+                    image: 'https://images.unsplash.com/photo-1622883618971-97068745dc6c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwaXp6YSUyMGRlbGl2ZXJ5fGVufDF8fHx8MTc2NTkwODQ4N3ww&ixlib=rb-4.1.0&q=80&w=1080',
+                    rating: 4.9,
+                },
+                {
+                    id: 3,
+                    name: 'Sushi Platter',
+                    restaurant: 'Tokyo Sushi',
+                    price: 24.99,
+                    image: 'https://images.unsplash.com/photo-1663334038419-71e6f82e333f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzdXNoaSUyMHBsYXR0ZXJ8ZW58MXx8fHwxNzY1ODc3Mzg4fDA&ixlib=rb-4.1.0&q=80&w=1080',
+                    rating: 4.7,
+                },
+                {
+                    id: 4,
+                    name: 'Pasta Carbonara',
+                    restaurant: 'Italian Corner',
+                    price: 14.99,
+                    image: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwYXN0YSUyMGRpc2h8ZW58MXx8fHwxNzY1Nzk2NDE4fDA&ixlib=rb-4.1.0&q=80&w=1080',
+                    rating: 4.6,
+                },
+            ];
+
+            return (
+                <motion.div 
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-100px" }}
+                    transition={{ duration: 0.5 }}
+                    className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6"
+                >
+                    <div className="flex items-center justify-between mb-4">
+                        <h2 className="text-2xl font-bold">Popular Dishes</h2>
+                        <motion.button 
+                            whileHover={{ x: 5 }}
+                            className="text-orange-500 hover:text-orange-600"
+                        >
+                            View All
+                        </motion.button>
+                    </div>
+                    
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {dishes.map((dish, index) => (
+                            <motion.div
+                                key={dish.id}
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true, margin: "-50px" }}
+                                transition={{ duration: 0.5, delay: index * 0.1 }}
+                                whileHover={{ y: -10 }}
+                                onClick={() => onDishClick?.(dish.id)}
+                                className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow cursor-pointer"
+                            >
+                                <div className="relative h-40 overflow-hidden">
+                                    <motion.div
+                                        whileHover={{ scale: 1.1 }}
+                                        transition={{ duration: 0.3 }}
+                                    >
+                                        <ImageWithFallback
+                                            src={dish.image}
+                                            alt={dish.name}
+                                            className="w-full h-full object-cover"
+                                        />
+                                    </motion.div>
+                                    <motion.button 
+                                        whileHover={{ scale: 1.2 }}
+                                        whileTap={{ scale: 0.9 }}
+                                        className="absolute top-3 right-3 w-8 h-8 bg-white rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors"
+                                    >
+                                        <Heart className="w-4 h-4 text-gray-600" />
+                                    </motion.button>
+                                </div>
+                                
+                                <div className="p-4">
+                                    <h3 className="text-gray-900 mb-1 font-semibold">{dish.name}</h3>
+                                    <p className="text-gray-500 mb-3">{dish.restaurant}</p>
+                                    
+                                    <div className="flex items-center justify-between">
+                                        <span className="text-orange-500 font-bold">${dish.price}</span>
+                                        <motion.button 
+                                            whileHover={{ scale: 1.1, rotate: 90 }}
+                                            whileTap={{ scale: 0.9 }}
+                                            className="w-8 h-8 bg-orange-500 text-white rounded-full flex items-center justify-center hover:bg-orange-600 transition-colors"
+                                        >
+                                            <Plus className="w-5 h-5" />
+                                        </motion.button>
+                                    </div>
+                                </div>
+                            </motion.div>
+                        ))}
+                    </div>
+                </motion.div>
+            );
+        };
+
+        // RestaurantCard Component
+        const RestaurantCard = ({ restaurant, onRestaurantClick }) => {
+            return (
+                <motion.div 
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-50px" }}
+                    transition={{ duration: 0.5 }}
+                    whileHover={{ y: -10 }}
+                    onClick={() => onRestaurantClick?.(restaurant.id)}
+                    className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow cursor-pointer"
+                >
+                    <div className="relative h-48 overflow-hidden">
+                        <motion.div
+                            whileHover={{ scale: 1.1 }}
+                            transition={{ duration: 0.3 }}
+                        >
+                            <ImageWithFallback
+                                src={restaurant.image}
+                                alt={restaurant.name}
+                                className="w-full h-full object-cover"
+                            />
+                        </motion.div>
+                        {restaurant.isNew && (
+                            <motion.span 
+                                initial={{ scale: 0, rotate: -180 }}
+                                animate={{ scale: 1, rotate: 0 }}
+                                transition={{ type: "spring", stiffness: 200, damping: 10 }}
+                                className="absolute top-3 left-3 bg-orange-500 text-white px-3 py-1 rounded-full"
+                            >
+                                New
+                            </motion.span>
+                        )}
+                    </div>
+                    
+                    <div className="p-4">
+                        <h3 className="text-gray-900 mb-2 font-semibold">{restaurant.name}</h3>
+                        <p className="text-gray-500 mb-3">{restaurant.cuisine}</p>
+                        
+                        <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-4">
+                                <div className="flex items-center gap-1">
+                                    <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                                    <span className="text-gray-700">{restaurant.rating}</span>
+                                </div>
+                                
+                                <div className="flex items-center gap-1">
+                                    <Clock className="w-4 h-4 text-gray-400" />
+                                    <span className="text-gray-600">{restaurant.deliveryTime}</span>
+                                </div>
+                            </div>
+                            
+                            <div className="flex items-center gap-1 text-gray-600">
+                                <DollarSign className="w-4 h-4" />
+                                <span>{restaurant.priceRange}</span>
+                            </div>
+                        </div>
+                    </div>
+                </motion.div>
+            );
+        };
+
+        // Main App Component
+        const App = () => {
+            const featuredRestaurants = [
+                {
+                    id: 1,
+                    name: 'Italian Corner',
+                    image: 'https://images.unsplash.com/photo-1622883618971-97068745dc6c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwaXp6YSUyMGRlbGl2ZXJ5fGVufDF8fHx8MTc2NTkwODQ4N3ww&ixlib=rb-4.1.0&q=80&w=1080',
+                    rating: 4.8,
+                    deliveryTime: '25-30 min',
+                    cuisine: 'Italian, Pizza, Pasta',
+                    priceRange: '$$',
+                    isNew: true,
+                },
+                {
+                    id: 2,
+                    name: 'Tokyo Sushi',
+                    image: 'https://images.unsplash.com/photo-1663334038419-71e6f82e333f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzdXNoaSUyMHBsYXR0ZXJ8ZW58MXx8fHwxNzY1ODc3Mzg4fDA&ixlib=rb-4.1.0&q=80&w=1080',
+                    rating: 4.9,
+                    deliveryTime: '30-35 min',
+                    cuisine: 'Japanese, Sushi',
+                    priceRange: '$$$',
+                },
+                {
+                    id: 3,
+                    name: 'Burger House',
+                    image: 'https://images.unsplash.com/photo-1688246780164-00c01647e78c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxidXJnZXIlMjBmb29kfGVufDF8fHx8MTc2NTg2NDg3OXww&ixlib=rb-4.1.0&q=80&w=1080',
+                    rating: 4.7,
+                    deliveryTime: '20-25 min',
+                    cuisine: 'American, Burgers',
+                    priceRange: '$',
+                },
+                {
+                    id: 4,
+                    name: 'Green Garden',
+                    image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzYWxhZCUyMGJvd2x8ZW58MXx8fHwxNzY1ODE5MjI5fDA&ixlib=rb-4.1.0&q=80&w=1080',
+                    rating: 4.6,
+                    deliveryTime: '15-20 min',
+                    cuisine: 'Healthy, Salads, Bowls',
+                    priceRange: '$$',
+                },
+                {
+                    id: 5,
+                    name: 'Sweet Delights',
+                    image: 'https://images.unsplash.com/photo-1679942262057-d5732f732841?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkZXNzZXJ0JTIwY2FrZXxlbnwxfHx8fDE3NjU5MDg0ODh8MA&ixlib=rb-4.1.0&q=80&w=1080',
+                    rating: 4.9,
+                    deliveryTime: '25-30 min',
+                    cuisine: 'Desserts, Bakery',
+                    priceRange: '$',
+                    isNew: true,
+                },
+                {
+                    id: 6,
+                    name: 'Pasta Paradise',
+                    image: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwYXN0YSUyMGRpc2h8ZW58MXx8fHwxNzY1Nzk2NDE4fDA&ixlib=rb-4.1.0&q=80&w=1080',
+                    rating: 4.7,
+                    deliveryTime: '30-35 min',
+                    cuisine: 'Italian, Pasta',
+                    priceRange: '$$',
+                },
+            ];
+
+            const handleRestaurantClick = (restaurantId) => {
+                console.log('Restaurant clicked:', restaurantId);
+                // Add your navigation/routing logic here
+            };
+
+            const handleDishClick = (dishId) => {
+                console.log('Dish clicked:', dishId);
+                // Add your navigation/routing logic here
+            };
+
+            return (
+                <div className="min-h-screen bg-gray-50">
+                    <Header cartItemCount={2} />
+                    
+                    <main>
+                        <SearchBar />
+                        <Categories />
+                        <PromoSection />
+                        
+                        {/* Unique Features */}
+                        <MoodBasedFinder />
+                        <LiveKitchenStreams />
+                        <CommunityFeed />
+                        
+                        <PopularDishes onDishClick={handleDishClick} />
+                        
+                        {/* Featured Restaurants with Video Background */}
+                        <motion.div 
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, margin: "-100px" }}
+                            transition={{ duration: 0.5 }}
+                            className="relative py-12 overflow-hidden"
+                        >
+                            {/* Background Video */}
+                            <video
+                                autoPlay
+                                loop
+                                muted
+                                playsInline
+                                className="absolute inset-0 w-full h-full object-cover"
+                            >
+                                <source
+                                    src="https://cdn.pixabay.com/video/2022/02/02/106619-672581730_large.mp4"
+                                    type="video/mp4"
+                                />
+                            </video>
+                            
+                            {/* Dark Overlay */}
+                            <div className="absolute inset-0 bg-black/70" />
+                            
+                            {/* Content */}
+                            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                                <div className="flex items-center justify-between mb-6">
+                                    <h2 className="text-white text-2xl font-bold">Featured Restaurants</h2>
+                                    <motion.button 
+                                        whileHover={{ x: 5 }}
+                                        className="text-orange-400 hover:text-orange-300"
+                                    >
+                                        View All
+                                    </motion.button>
+                                </div>
+                                
+                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                                    {featuredRestaurants.map((restaurant) => (
+                                        <RestaurantCard 
+                                            key={restaurant.id} 
+                                            restaurant={restaurant}
+                                            onRestaurantClick={handleRestaurantClick}
+                                        />
+                                    ))}
+                                </div>
+                            </div>
+                        </motion.div>
+                        
+                        <motion.div 
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.5 }}
+                            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12"
+                        >
+                            <div className="bg-white rounded-2xl p-8 text-center">
+                                <h2 className="text-gray-900 mb-2 text-2xl font-bold">Can't find what you're looking for?</h2>
+                                <p className="text-gray-600 mb-6">
+                                    Browse through all our restaurant partners and discover amazing food
+                                </p>
+                                <motion.button 
+                                    whileHover={{ scale: 1.05 }}
+                                    whileTap={{ scale: 0.95 }}
+                                    className="bg-orange-500 text-white px-8 py-3 rounded-lg hover:bg-orange-600 transition-colors"
+                                >
+                                    Explore All Restaurants
+                                </motion.button>
+                            </div>
+                        </motion.div>
+                    </main>
+                </div>
+            );
+        };
+
+        // Render the app
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        width: 100vw;
+        background: #555;
+        overflow: hidden;
+    }
+
+    /* PAGE FADE */
+    body {
+        animation: pageFade 0.6s ease-in;
+    }
+
+    @keyframes pageFade {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    /* FULL SCREEN CONTAINER */
+    .login-container {
+        height: 100vh;
+        width: 100vw;
+        display: flex;
+        background: #fff;
+    }
+
+    /* LEFT SIDE */
+    .login-form {
+        width: 40%;
+        padding: 80px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        animation: slideLeft 0.8s ease;
+    }
+
+    @keyframes slideLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-60px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .login-form h1 {
+        font-size: 30px;
+        margin-bottom: 10px;
+    }
+
+    .login-form p {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 35px;
+    }
+
+    .field {
+        margin-bottom: 20px;
+    }
+
+    .field label {
+        display: block;
+        font-size: 13px;
+        margin-bottom: 6px;
+    }
+
+    .field input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        outline: none;
+    }
+
+    .field input:focus {
+        border-color: #4CAF50;
+        box-shadow: 0 0 6px rgba(76,175,80,0.4);
+    }
+
+    .options {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        margin-bottom: 25px;
+    }
+
+    .options a {
+        color: #4CAF50;
+        text-decoration: none;
+    }
+
+    .login-btn {
+        width: 100%;
+        padding: 14px;
+        background: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    .login-btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .signup {
+        margin-top: 20px;
+        font-size: 13px;
+    }
+
+    .signup a {
+        color: #4CAF50;
+        text-decoration: none;
+    }
+
+    /* RIGHT SIDE IMAGE */
+    .image-side {
+        width: 60%;
+        height: 100vh;
+        background-image: url("images/sample.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        animation: slideRight 1s ease;
+    }
+
+    @keyframes slideRight {
+        from {
+            opacity: 0;
+            transform: translateX(80px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+        .login-container {
+            flex-direction: column;
+        }
+
+        .login-form {
+            width: 100%;
+            padding: 40px;
+        }
+
+        .image-side {
+            width: 100%;
+            height: 40vh;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="login-form">
+        <h1>Welcome Back To Nikhil Restorent</h1>
+        <p>Sign in with your email address and password</p>
+
+        <form action="validate" method="post">
+            <div class="field">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="john@example.com" required>
+            </div>
+
+            <div class="field">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="••••••••" required>
+            </div>
+
+            <div class="options">
+                <label><input type="checkbox"> Remember me</label>
+                <a href="forgot-password.html">Forgot Password?</a>
+            </div>
+
+            <button class="login-btn" type="submit">Sign In</button>
+        </form>
+
+        <div class="signup">
+            Don’t have an account? <a href="signup.html">Sign Up</a>
+        </div>
+    </div>
+
+    <div class="image-side"></div>
+
+</div>
+
+</body>
+</html>
